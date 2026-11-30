@@ -173,7 +173,8 @@ var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=t
     js = js.replace(/\n\s*\};\s*\n\s*const formatFloor/, BANNER);
     js = js.replace(/const formatFloor = \(floor\) => \{/, "const formatFloor = (floor) => {\n    if (typeof floor === 'string') return floor;");
     js = js.replace(/const applyFilter = \(filterValue, instant = false\) => \{/, "const applyFilter = (filterValue, instant = false) => {\n    // biura nie są zaznaczone na wizualizacji – przy filtrze „Biura” pokaż listę\n    if (filterValue === 'Biuro' && viewMap && viewMap.style.display !== 'none') setView('list');");
-    js = js.replace(/(document\.getElementById\('unit-purpose'\)\.textContent = unit\.purpose;)/, "$1\n    dialog.dataset.building = unit.building || '';");
+    js = js.replace(/(document\.getElementById\('unit-purpose'\)\.textContent = unit\.purpose;)/, "$1\n    dialog.dataset.building = unit.building || '';\n    const floorLabel = document.getElementById('unit-floor').previousElementSibling;\n    if (floorLabel) floorLabel.textContent = unit.building ? 'Budynek:' : 'Piętro:';");
+    js = js.replace(/<strong>Piętro:<\/strong> \$\{formatFloor\(unit\.floor\)\}/, "<strong>${unit.building ? 'Budynek' : 'Piętro'}:</strong> ${formatFloor(unit.floor)}");
     return js;
   };
   window.__pkAddBiura = function(root){
