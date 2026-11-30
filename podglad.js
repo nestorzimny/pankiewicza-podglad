@@ -161,9 +161,9 @@ var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=t
     "    { id: 'biuro-2', name: 'Biuro 02', type: 'Biuro', status: 'zajęte', area: 38, floor: 'Rynek 10', building: 'Rynek 10', purpose: 'Lokal biurowy – kamienica Rynek 10, część kompleksu', code: 'R10.B02' },\n" +
     "    { id: 'biuro-3', name: 'Biuro 03', type: 'Biuro', status: 'zajęte', area: 89, floor: 'Rynek 10', building: 'Rynek 10', purpose: 'Lokal biurowy – kamienica Rynek 10, część kompleksu', code: 'R10.B03' },\n" +
     "    { id: 'biuro-4', name: 'Biuro 04', type: 'Biuro', status: 'zajęte', area: 89, floor: 'Rynek 10', building: 'Rynek 10', purpose: 'Lokal biurowy – kamienica Rynek 10, część kompleksu', code: 'R10.B04' },\n" +
-    "    { id: 'r10-apartament-40', name: 'Apartament 40 (Rynek 10)', type: 'Apartament', status: 'zajęte', area: 40, floor: 'Rynek 10', building: 'Rynek 10', purpose: 'Apartament na wynajem długoterminowy – kamienica Rynek 10, część kompleksu', code: 'R10.A40' },\n" +
-    "    { id: 'r10-apartament-60', name: 'Apartament 60 (Rynek 10)', type: 'Apartament', status: 'zajęte', area: 60, floor: 'Rynek 10', building: 'Rynek 10', purpose: 'Apartament na wynajem długoterminowy – kamienica Rynek 10, część kompleksu', code: 'R10.A60' },\n" +
-    "    { id: 'r10-apartament-100', name: 'Apartament 100 (Rynek 10)', type: 'Apartament', status: 'wolne', area: 100, floor: 'Rynek 10, ostatnie piętro', building: 'Rynek 10', purpose: 'Apartament na wynajem długoterminowy (z antresolą) – kamienica Rynek 10, część kompleksu', code: 'R10.A100' },\n";
+    "    { id: 'r10-apartament-40', name: 'Apartament 40 (Rynek 10)', type: 'Apartament', status: 'zajęte', area: 40, floor: 'Rynek 10', building: 'Rynek 10', purpose: 'Apartament na wynajem długoterminowy', code: 'R10.A40' },\n" +
+    "    { id: 'r10-apartament-60', name: 'Apartament 60 (Rynek 10)', type: 'Apartament', status: 'zajęte', area: 60, floor: 'Rynek 10', building: 'Rynek 10', purpose: 'Apartament na wynajem długoterminowy', code: 'R10.A60' },\n" +
+    "    { id: 'r10-apartament-100', name: 'Apartament 100 (Rynek 10)', type: 'Apartament', status: 'wolne', area: 100, floor: 'Rynek 10, ostatnie piętro', building: 'Rynek 10', purpose: 'Apartament na wynajem długoterminowy (z antresolą)', code: 'R10.A100' },\n";
   var BANNER =
     ",\n    'Biuro': {\n      img: '__OFFICE_IMG__',\n      title: 'Biura',\n      desc: 'Lokale biurowe w kamienicy Rynek 10, części kompleksu. Obecnie wszystkie wynajęte – zapytaj o dostępność'\n    }\n  };\n\n  const formatFloor";
 
@@ -175,6 +175,8 @@ var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=t
     js = js.replace(/const formatFloor = \(floor\) => \{/, "const formatFloor = (floor) => {\n    if (typeof floor === 'string') return floor;");
     js = js.replace(/const applyFilter = \(filterValue, instant = false\) => \{/, "const applyFilter = (filterValue, instant = false) => {\n    // biura nie są zaznaczone na wizualizacji – przy filtrze „Biura” pokaż listę\n    if (filterValue === 'Biuro' && viewMap && viewMap.style.display !== 'none') setView('list');");
     js = js.replace(/(document\.getElementById\('unit-purpose'\)\.textContent = unit\.purpose;)/, "$1\n    dialog.dataset.building = unit.building || '';\n    const floorLabel = document.getElementById('unit-floor').previousElementSibling;\n    if (floorLabel) floorLabel.textContent = unit.building ? 'Budynek:' : 'Piętro:';");
+    // apartamenty Rynek 10: w podpisie na liście tylko kod
+    js = js.replace(/<span>Kod: \$\{unit\.code\} \| \$\{unit\.purpose\}<\/span>/, "<span>Kod: ${unit.code}${unit.building && unit.type === 'Apartament' ? '' : ' | ' + unit.purpose}</span>");
     js = js.replace(/<strong>Piętro:<\/strong> \$\{formatFloor\(unit\.floor\)\}/, "<strong>${unit.building ? 'Budynek' : 'Piętro'}:</strong> ${formatFloor(unit.floor)}");
     return js;
   };
