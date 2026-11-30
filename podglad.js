@@ -112,7 +112,7 @@ var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=t
     /* ---------- wariant 2 ---------- */
     'body.pk-onas-v2 .entry-content > .wp-block-columns.alignfull{display:none!important}',
     'body:not(.pk-onas-v2) .pk-onas2{display:none!important}',
-    '.entry-content > .pk-onas2{display:grid;grid-template-columns:1fr 1fr;background:#191919;margin:0 calc(50% - 50vw)!important;max-width:none!important;width:auto!important}',
+    '.entry-content > .pk-onas2{display:grid;grid-template-columns:3fr 2fr;background:#191919;margin:0 calc(50% - 50vw)!important;max-width:none!important;width:auto!important}',
     '.pk-onas2__step{min-height:calc(100vh - '+HDR+'px);display:flex;flex-direction:column;justify-content:center;padding:72px clamp(32px,6vw,112px);box-sizing:border-box;color:#f8f6f2}',
     '.pk-onas2__step > *{max-width:560px}',
     '.pk-onas2__step :is(h1,h2,h3,p,li){color:#f8f6f2!important}',
@@ -120,7 +120,8 @@ var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=t
     '.pk-onas2__step :is(h2,h3){margin:0 0 .5em!important}',
     '.pk-onas2__num{font-family:"DM Mono",monospace;font-size:14px;letter-spacing:.2em;color:#f8f6f2;opacity:.6;margin:0 0 20px}',
     '.pk-onas2__media{position:sticky;top:'+HDR+'px;height:calc(100vh - '+HDR+'px);overflow:hidden}',
-    '.pk-onas2__media img{position:absolute;inset:48px;width:calc(100% - 96px);height:calc(100% - 96px);object-fit:contain;object-position:center;opacity:0;transition:opacity .8s ease;max-width:none}',
+    '.pk-onas2__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity .8s ease;max-width:none}',
+    '.pk-onas2__media img[data-i="1"]{object-position:center bottom}',
     '.pk-onas2__media img.is-on{opacity:1}',
     '.pk-onas2__mimg{display:none}',
     '@media (max-width:921px){.pk-onas2{grid-template-columns:1fr}.pk-onas2__media{display:none}.pk-onas2__step{min-height:0;padding:40px 20px 56px}.pk-onas2__mimg{display:block;width:100%;height:auto;margin:0 0 32px;max-width:100%}}',
