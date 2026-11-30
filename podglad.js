@@ -112,7 +112,7 @@ var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=t
     /* ---------- wariant 2 ---------- */
     'body.pk-onas-v2 .entry-content > .wp-block-columns.alignfull{display:none!important}',
     'body:not(.pk-onas-v2) .pk-onas2{display:none!important}',
-    '.pk-onas2{display:grid;grid-template-columns:1fr 1fr;background:#191919;margin:0 calc(50% - 50vw)}',
+    '.entry-content > .pk-onas2{display:grid;grid-template-columns:1fr 1fr;background:#191919;margin:0 calc(50% - 50vw)!important;max-width:none!important;width:auto!important}',
     '.pk-onas2__step{min-height:calc(100vh - '+HDR+'px);display:flex;flex-direction:column;justify-content:center;padding:72px clamp(32px,6vw,112px);box-sizing:border-box;color:#f8f6f2}',
     '.pk-onas2__step > *{max-width:560px}',
     '.pk-onas2__step :is(h1,h2,h3,p,li){color:#f8f6f2!important}',
@@ -137,7 +137,7 @@ var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=t
     /* sekcje są w edytorze ukryte na tablecie/telefonie – w wariancie 4 pokazujemy je wszędzie */
     '@media (max-width:1024px){body.pk-onas-v4 .entry-content > .wp-block-columns.alignfull.uag-hide-tab,body.pk-onas-v4 .entry-content > .wp-block-columns.alignfull.uag-hide-mob{display:flex!important}}',
     /* przełącznik wariantów (tylko w podglądzie) */
-    '.pk-onas-switch{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:999999;display:flex;background:#f8f6f2;border:1px solid #191919}',
+    '.pk-onas-switch{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:999999;display:flex;background:#f8f6f2;border:1px solid #191919}',
     '.pk-onas-switch button{all:unset;cursor:pointer;font:13px/1 "DM Mono",monospace;letter-spacing:.2em;text-transform:uppercase;padding:12px 16px;color:#191919}',
     '.pk-onas-switch button.is-on{background:#191919;color:#f8f6f2}'
   ].join('\n');
