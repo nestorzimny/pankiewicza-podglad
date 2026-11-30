@@ -101,7 +101,7 @@ var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=t
 (function(){
   // Zmiana 18b (podgląd, do decyzji): strona „O nas” – dwa warianty układu do porównania
   //  wariant 2 – tekst przewija się po lewej, zdjęcie po prawej przypięte i podmienia się przy kolejnych sekcjach
-  //  wariant 4 – tekst w wyśrodkowanej kolumnie, między sekcjami zdjęcia na pełną szerokość (panoramy)
+  //  szachownica – obecny układ sekcji (tekst / zdjęcie na zmianę), całość na Off Black (zmiana 18)
   if(!document.body.classList.contains('page-id-18'))return;
   var cols=[].slice.call(document.querySelectorAll('.entry-content > .wp-block-columns.alignfull'));
   if(cols.length<2)return;
@@ -124,18 +124,6 @@ var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=t
     '.pk-onas2__media img.is-on{opacity:1}',
     '.pk-onas2__mimg{display:none}',
     '@media (max-width:921px){.pk-onas2{grid-template-columns:1fr}.pk-onas2__media{display:none}.pk-onas2__step{min-height:0;padding:40px 20px 56px}.pk-onas2__mimg{display:block;width:calc(100% + 40px);margin:-40px -20px 32px;aspect-ratio:4/3;object-fit:cover;max-width:none}}',
-    /* ---------- wariant 4 ---------- */
-    'body.pk-onas-v4 .entry-content > .wp-block-columns.alignfull{display:flex!important;flex-direction:column!important}',
-    'body.pk-onas-v4 .entry-content > .wp-block-columns.alignfull > .wp-block-column{flex:none!important;max-width:none!important;width:100%!important;margin:0!important}',
-    'body.pk-onas-v4 .entry-content > .wp-block-columns.alignfull:nth-child(n) > .wp-block-column.is-vertically-aligned-center{order:1;padding:112px 24px 104px!important;box-sizing:border-box}',
-    'body.pk-onas-v4 .entry-content > .wp-block-columns.alignfull > .wp-block-column.is-vertically-aligned-center > *{max-width:720px;margin-left:auto!important;margin-right:auto!important}',
-    'body.pk-onas-v4 .entry-content > .wp-block-columns.alignfull > .wp-block-column.is-vertically-aligned-center :is(h2,h3){font-size:56px!important;line-height:1.05!important;margin-bottom:32px!important}',
-    'body.pk-onas-v4 .entry-content > .wp-block-columns.alignfull > .wp-block-column.is-vertically-aligned-top{order:2}',
-    'body.pk-onas-v4 .entry-content > .wp-block-columns.alignfull > .wp-block-column.is-vertically-aligned-top > .wp-block-cover{height:72vh!important;min-height:420px!important}',
-    'body.pk-onas-v4 .entry-content > .wp-block-columns.alignfull .wp-block-cover__image-background{object-fit:cover!important;object-position:center 45%!important}',
-    '@media (max-width:921px){body.pk-onas-v4 .entry-content > .wp-block-columns.alignfull:nth-child(n) > .wp-block-column.is-vertically-aligned-center{padding:56px 20px!important}body.pk-onas-v4 .entry-content > .wp-block-columns.alignfull > .wp-block-column.is-vertically-aligned-center :is(h2,h3){font-size:40px!important}body.pk-onas-v4 .entry-content > .wp-block-columns.alignfull > .wp-block-column.is-vertically-aligned-top > .wp-block-cover{height:56vh!important;min-height:300px!important}}',
-    /* sekcje są w edytorze ukryte na tablecie/telefonie – w wariancie 4 pokazujemy je wszędzie */
-    '@media (max-width:1024px){body.pk-onas-v4 .entry-content > .wp-block-columns.alignfull.uag-hide-tab,body.pk-onas-v4 .entry-content > .wp-block-columns.alignfull.uag-hide-mob{display:flex!important}}',
     /* przełącznik wariantów (tylko w podglądzie) */
     '.pk-onas-switch{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:999999;display:flex;background:#f8f6f2;border:1px solid #191919}',
     '.pk-onas-switch button{all:unset;cursor:pointer;font:13px/1 "DM Mono",monospace;letter-spacing:.2em;text-transform:uppercase;padding:12px 16px;color:#191919}',
@@ -171,13 +159,13 @@ var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=t
   window.addEventListener('scroll',pick,{passive:true});window.addEventListener('resize',pick);
   // --- przełącznik ---
   var sw=document.createElement('div');sw.className='pk-onas-switch';
-  sw.innerHTML='<button type="button" data-v="2">Wariant 2 · przypięte zdjęcie</button><button type="button" data-v="4">Wariant 4 · panoramy</button>';
+  sw.innerHTML='<button type="button" data-v="2">Wariant 2 · przypięte zdjęcie</button><button type="button" data-v="s">Szachownica</button>';
   document.body.appendChild(sw);
-  function set(v){document.body.classList.remove('pk-onas-v2','pk-onas-v4');document.body.classList.add('pk-onas-v'+v);
+  function set(v){document.body.classList.remove('pk-onas-v2','pk-onas-vs');document.body.classList.add('pk-onas-v'+v);
     sw.querySelectorAll('button').forEach(function(b){b.classList.toggle('is-on',b.dataset.v===v)});
     try{sessionStorage.setItem('pkOnas',v)}catch(e){}}
   sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b){set(b.dataset.v);window.scrollTo(0,0);cur=-1;pick()}});
-  var v='2';try{v=sessionStorage.getItem('pkOnas')||'2'}catch(e){}
+  var v='2';try{v=sessionStorage.getItem('pkOnas')||'2'}catch(e){}if(v!=='2'&&v!=='s')v='2';
   set(v);pick();
 })();
 
